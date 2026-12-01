@@ -106,6 +106,9 @@ export default defineConfig({
       // "Last edited in this archive" in src/content/i18n/en.json so it isn't
       // mistaken for the author's own edit date.
       lastUpdated: true,
+      // "Edit page" link on every page, opening that page's Markdown file in
+      // GitHub's editor (which forks + opens a pull request for non-collaborators).
+      editLink: { baseUrl: 'https://github.com/ahembree/guidesnotincluded/edit/main/' },
       pagination: false,
       // The custom 404 page is src/pages/404.astro (uses <StarlightPage>).
       disable404Route: true,

@@ -173,6 +173,14 @@ if (!existsSync(DIST)) {
       else editedDates.add(edited[1]);
     }
 
+    // Every page except the 404 has an "Edit page" link to its own source file.
+    if (slug !== '404') {
+      const src = `src/content/docs/guidesnotincluded_archive/${slug || 'index'}.md`;
+      if (!page.includes(`href="https://github.com/ahembree/guidesnotincluded/edit/main/${src}"`)) {
+        fail(`${name}: "Edit page" link to ${src} is missing`);
+      }
+    }
+
     // Search-excluded pages must not be indexed by Pagefind; all others must.
     if (slug !== '404' && page.includes('data-pagefind-body') === SEARCH_EXCLUDE.includes(slug)) {
       fail(`${name}: on-site search indexing does not match SEARCH_EXCLUDE in src/seo.mjs`);

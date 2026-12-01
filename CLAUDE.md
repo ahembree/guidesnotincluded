@@ -179,6 +179,8 @@ See `RUNBOOK.md` for the end-to-end procedure.
   label in `src/content/i18n/en.json`), taken from the file's last git commit —
   so both workflows check out with `fetch-depth: 0`. It is the archive's edit
   date, not the author's; the Wayback capture date stays in `archived`.
+- Each page has an "Edit page" link (Starlight `editLink` in `astro.config.mjs`)
+  to its Markdown file on GitHub `main`; `pnpm validate` checks it.
 - Deploy builds with `withastro/action` (Astro). Archived content carries dead links
   from the original site; Astro doesn't fail the build on them, so they don't
   block deploys.
