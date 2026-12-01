@@ -62,6 +62,8 @@ export default defineConfig({
         'guides, and resources. Restored from the Internet Archive.',
       lastUpdated: false,
       pagination: false,
+      // The custom 404 page is src/pages/404.astro (uses <StarlightPage>).
+      disable404Route: true,
       customCss: ['./src/styles/custom.css'],
       social: [
         {
