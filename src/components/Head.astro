@@ -71,10 +71,14 @@ const website = {
   author: { '@type': 'Person', name: 'Some Random Finn' },
   about: { '@type': 'VideoGame', name: 'Oxygen Not Included' },
 };
+// Only crawled pages (they carry `source_url`) are the author's work. Project
+// pages such as Attribution & licensing are described as a plain WebPage, not
+// credited to the author.
+const archivedGuide = Boolean(data.source_url);
 const article = {
-  '@type': 'Article',
+  '@type': archivedGuide ? 'Article' : 'WebPage',
   '@id': `${canonical}#article`,
-  headline: data.title,
+  ...(archivedGuide ? { headline: data.title } : {}),
   name: pageTitle,
   description,
   url: canonical,
@@ -83,19 +87,23 @@ const article = {
   inLanguage: 'en',
   isAccessibleForFree: true,
   isPartOf: { '@id': `${homeUrl}#website` },
-  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-  author: { '@type': 'Person', name: 'Some Random Finn' },
   publisher: {
     '@type': 'Organization',
     name: siteName,
     logo: { '@type': 'ImageObject', url: cardImage },
   },
   about: { '@type': 'VideoGame', name: 'Oxygen Not Included' },
-  ...(section ? { articleSection: section } : {}),
-  // Provenance: the original page and the Wayback capture it was restored from.
-  ...(data.source_url ? { isBasedOn: data.source_url } : {}),
-  ...(data.archive_snapshot ? { archivedAt: data.archive_snapshot } : {}),
-  ...(modified ? { datePublished: modified, dateModified: modified } : {}),
+  ...(archivedGuide
+    ? {
+        license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+        author: { '@type': 'Person', name: 'Some Random Finn' },
+        // Provenance: the original page and the Wayback capture it was restored from.
+        isBasedOn: data.source_url,
+        ...(data.archive_snapshot ? { archivedAt: data.archive_snapshot } : {}),
+        ...(section ? { articleSection: section } : {}),
+        ...(modified ? { datePublished: modified, dateModified: modified } : {}),
+      }
+    : {}),
 };
 const breadcrumbs = {
   '@type': 'BreadcrumbList',
@@ -119,35 +127,53 @@ const jsonLd = {
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={og.url} />
-<meta name="author" content="Some Random Finn" />
+{archivedGuide && <meta name="author" content="Some Random Finn" />}
 {modified && <meta property="article:modified_time" content={modified} />}
 {structured && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 {/* Click-to-zoom lightbox for the build screenshots (replaces mkdocs-glightbox). */}
 <script>
+  function gniOpenZoom(img: HTMLImageElement) {
+    const overlay = document.createElement('div');
+    overlay.className = 'gni-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', img.alt || 'Enlarged image');
+    overlay.tabIndex = -1;
+    const big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    overlay.appendChild(big);
+    const close = () => {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+      img.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    overlay.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+    overlay.focus();
+  }
   function gniInitZoom() {
     document.querySelectorAll('.sl-markdown-content img').forEach((el) => {
       const img = el as HTMLImageElement;
-      if (img.dataset.gniZoom) return;
+      // An image that is itself a link should follow the link, not zoom.
+      if (img.dataset.gniZoom || img.closest('a')) return;
       img.dataset.gniZoom = '1';
       img.style.cursor = 'zoom-in';
-      img.addEventListener('click', () => {
-        const overlay = document.createElement('div');
-        overlay.className = 'gni-lightbox';
-        const big = document.createElement('img');
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        overlay.appendChild(big);
-        const close = () => {
-          overlay.remove();
-          document.removeEventListener('keydown', onKey);
-        };
-        const onKey = (e: KeyboardEvent) => {
-          if (e.key === 'Escape') close();
-        };
-        overlay.addEventListener('click', close);
-        document.addEventListener('keydown', onKey);
-        document.body.appendChild(overlay);
+      // Keyboard access: focusable, opens with Enter/Space.
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `${img.alt || 'Image'} (enlarge)`);
+      img.addEventListener('click', () => gniOpenZoom(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          gniOpenZoom(img);
+        }
       });
     });
   }

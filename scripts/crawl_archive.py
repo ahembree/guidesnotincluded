@@ -375,6 +375,9 @@ def clean_archive_links(markdown: str) -> str:
         r"(\1)",
         markdown,
     )
+    # Wix splits a link's trailing punctuation into a second <a> with the same
+    # target ("[text](url)[.](url)"); fold it back into plain punctuation.
+    markdown = re.sub(r"(\[[^\]]+\]\(([^)\s]+)\))\[([.,;:!?])\]\(\2\)", r"\1\3", markdown)
     # Wix pads its layout with zero-width-space "empty paragraphs"; drop them.
     markdown = markdown.replace("​", "").replace("﻿", "")
     markdown = re.sub(r"[ \t]+\n", "\n", markdown)
@@ -462,9 +465,17 @@ def make_description(markdown: str, limit: int = 160) -> str:
             continue
         s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)       # drop inline images
         s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)    # links -> their text
+        s = re.sub(r"\\(.)", r"\1", s)                    # Markdown escapes
         s = re.sub(r"[*_`>#]", "", s)                     # emphasis / marks
         s = re.sub(r"\s+", " ", s).strip()
         if len(s) < 25:
+            continue
+        # Wix styles section labels as plain paragraphs, so a short line with
+        # no sentence punctuation is a pseudo-heading ("The stable (and room
+        # size)"), not a description; likewise credit and contents lines.
+        if len(s) < 60 and s[-1] not in ".!?":
+            continue
+        if s.lower().startswith(("source:", "contents")):
             continue
         if len(s) > limit:
             s = s[:limit].rsplit(" ", 1)[0].rstrip(",.;:—- ") + "…"
@@ -636,9 +647,12 @@ def download_assets(
                 if img.has_attr(attr):
                     del img[attr]
             # Wix wraps each image in a lightbox <a> pointing at the (now dead)
-            # full-size original; unwrap it so the image just renders.
+            # full-size original; unwrap it so the image just renders. Keep the
+            # link when it goes to another archived page (rewrite_internal_links
+            # has already made those relative .md paths).
             parent = img.parent
-            if parent is not None and parent.name == "a":
+            if (parent is not None and parent.name == "a"
+                    and not re.search(r"\.md(#.*)?$", parent.get("href") or "")):
                 parent.replace_with(img)
         except Exception as exc:  # noqa: BLE001
             stats.errors.append(f"asset {src}: {exc}")

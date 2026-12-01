@@ -1,6 +1,6 @@
 ---
 title: "The very early game"
-description: "Press the space bar, look around"
+description: "There's a separate guide, Choosing Duplicants, that covers some basics about dupe selection."
 source_url: https://www.guidesnotincluded.com/the-very-early-game
 archived: 2025-07-31
 archive_snapshot: https://web.archive.org/web/20250731065451id_/https://www.guidesnotincluded.com/the-very-early-game

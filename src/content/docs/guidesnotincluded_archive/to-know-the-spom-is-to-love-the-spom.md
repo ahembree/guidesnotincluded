@@ -1,6 +1,6 @@
 ---
 title: "Oxygen: the SPOM"
-description: "The Original SPOM (MK II)"
+description: "There are a few key moments in any Oxygen Not Included gamer's life. Moments that will forever change how you play the game. One such moment is likely to be\u2026"
 source_url: https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom
 archived: 2025-08-21
 archive_snapshot: https://web.archive.org/web/20250821073544id_/https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom

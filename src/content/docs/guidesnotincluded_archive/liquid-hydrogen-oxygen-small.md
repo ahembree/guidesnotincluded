@@ -1,6 +1,6 @@
 ---
 title: "Liquid hydrogen & oxygen"
-description: "LIQUID HYDROGEN & OXYGEN, SMALL"
+description: "In these pictures, the liquid oxygen is on the left and liquid hydrogen on the right."
 source_url: https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small
 archived: 2025-05-19
 archive_snapshot: https://web.archive.org/web/20250519042908id_/https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small

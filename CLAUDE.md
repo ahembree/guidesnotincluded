@@ -167,7 +167,10 @@ See `RUNBOOK.md` for the end-to-end procedure.
   `src/components/Head.astro` adds social tags + JSON-LD, and the explicit
   `@astrojs/sitemap` integration in `astro.config.mjs` filters the sitemap and
   sets `<lastmod>` from each page's `archived` date. `pnpm validate` enforces
-  all of it; update `src/seo.mjs` when pages are added or removed.
+  all of it; update `src/seo.mjs` when pages are added or removed. `SEARCH_EXCLUDE`
+  there keeps duplicate/empty pages out of the on-site (Pagefind) search.
+- Image alt text in the archive is the upload filename; `remarkReadableImageAlt`
+  in `astro.config.mjs` turns it into words at build time (content untouched).
 - Deploy builds with `withastro/action` (Astro). Archived content carries dead links
   from the original site; Astro doesn't fail the build on them, so they don't
   block deploys.

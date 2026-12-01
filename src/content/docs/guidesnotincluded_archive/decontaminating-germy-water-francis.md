@@ -1,6 +1,6 @@
 ---
 title: "Decontaminating germy water"
-description: "Decontaminating germy water"
+description: "This design uses an overflow mechanism combined with a sensor and a liquid shutoff to make sure germy water is in chlorine long enough that all germs are\u2026"
 source_url: https://www.guidesnotincluded.com/decontaminating-germy-water-francis
 archived: 2025-08-19
 archive_snapshot: https://web.archive.org/web/20250819112851id_/https://www.guidesnotincluded.com/decontaminating-germy-water-francis

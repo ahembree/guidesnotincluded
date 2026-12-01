@@ -1,6 +1,6 @@
 ---
 title: "Carbon skimmer automation"
-description: "Carbon Skimmer Automation"
+description: "This design uses automation to only turn on the carbon skimmer when the following two condtions are met for five seconds: 1) there is carbon dioxide, and 2)\u2026"
 source_url: https://www.guidesnotincluded.com/carbon-skimmer-automation-jahws
 archived: 2025-08-06
 archive_snapshot: https://web.archive.org/web/20250806081445id_/https://www.guidesnotincluded.com/carbon-skimmer-automation-jahws

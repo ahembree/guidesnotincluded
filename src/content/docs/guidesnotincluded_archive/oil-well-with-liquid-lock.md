@@ -1,6 +1,6 @@
 ---
 title: "Oil well with liquid lock"
-description: "Oil well with liquid lock"
+description: "This design uses the oil produced by the oil to well maintain a liquid lock. The excess oil pours out to whatever storage (or other) solution you implement\u2026"
 source_url: https://www.guidesnotincluded.com/oil-well-with-liquid-lock
 archived: 2025-08-18
 archive_snapshot: https://web.archive.org/web/20250818133850id_/https://www.guidesnotincluded.com/oil-well-with-liquid-lock

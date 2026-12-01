@@ -1,6 +1,6 @@
 ---
 title: "Ranching basics"
-description: "The stable (and room size)"
+description: "A long (long, long) time ago, back in early (early, early) access, ranching was a necessity(). That is no longer the case. So the first thing to say about\u2026"
 source_url: https://www.guidesnotincluded.com/ranching-basics
 archived: 2025-08-26
 archive_snapshot: https://web.archive.org/web/20250826150351id_/https://www.guidesnotincluded.com/ranching-basics

@@ -23,7 +23,7 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { CANONICAL_OVERRIDES, NOINDEX, isIndexable } from '../src/seo.mjs';
+import { CANONICAL_OVERRIDES, NOINDEX, SEARCH_EXCLUDE, isIndexable } from '../src/seo.mjs';
 
 const ROOT = process.cwd();
 const ARCHIVE = path.join(ROOT, 'src/content/docs/guidesnotincluded_archive');
@@ -149,15 +149,30 @@ if (!existsSync(DIST)) {
       }
     }
 
+    // Search-excluded pages must not be indexed by Pagefind; all others must.
+    if (slug !== '404' && page.includes('data-pagefind-body') === SEARCH_EXCLUDE.includes(slug)) {
+      fail(`${name}: on-site search indexing does not match SEARCH_EXCLUDE in src/seo.mjs`);
+    }
+    // Image alt text must not be a bare filename (remarkReadableImageAlt).
+    const badAlt = page.match(/<img[^>]*\salt="[^"]*\.(?:png|jpe?g|gif|webp|avif)"/i);
+    if (badAlt) fail(`${name}: image alt text is a filename: ${badAlt[0].slice(0, 120)}`);
+
     const ld = page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
     if (isIndexable(slug)) {
       indexable.add(pageUrl);
       try {
         const graph = JSON.parse(ld ?? '')['@graph'];
         const types = graph.map((n) => n['@type']);
-        const need = slug === '' ? ['WebSite'] : ['WebSite', 'Article', 'BreadcrumbList'];
+        // Crawled guides are Articles credited to the author; project pages
+        // (attribution) are plain WebPages.
+        const isGuide = guides.includes(`${slug || 'index'}.md`);
+        const need = slug === '' ? ['WebSite'] : ['WebSite', isGuide ? 'Article' : 'WebPage', 'BreadcrumbList'];
         for (const t of need) if (!types.includes(t)) fail(`${name}: JSON-LD is missing ${t}`);
         // Attribution (BY) must stay machine-readable too.
+        const main = graph.find((n) => n['@type'] === 'Article');
+        if (main && (main.author?.name !== 'Some Random Finn' || !main.license?.includes('by-nc-sa/4.0'))) {
+          fail(`${name}: Article JSON-LD lost the author/licence attribution`);
+        }
         if (!ld.includes('Some Random Finn') || !ld.includes('creativecommons.org/licenses/by-nc-sa/4.0/')) {
           fail(`${name}: JSON-LD lost the author/licence attribution`);
         }

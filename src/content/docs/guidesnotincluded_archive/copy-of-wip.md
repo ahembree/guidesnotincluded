@@ -1,6 +1,6 @@
 ---
 title: "WIP"
-description: "5) Get your research on with the Research Station"
+description: "Players tend to divide the game into the early game, mid game and late game. But exactly where people draw the lines between them varies. I have needed to draw\u2026"
 source_url: https://www.guidesnotincluded.com/copy-of-wip
 archived: 2025-04-27
 archive_snapshot: https://web.archive.org/web/20250427193257id_/https://www.guidesnotincluded.com/copy-of-wip

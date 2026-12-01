@@ -61,6 +61,21 @@ const lastmod = Object.fromEntries(
 const slugOf = (/** @type {string} */ url) =>
   new URL(url).pathname.slice(BASE.length).replace(/^\/|\/$/g, '');
 
+// The crawler could only recover each image's upload filename as its alt text
+// ("ONI_SPOM_small__gasses.png"). Screen readers spell that out character by
+// character, so turn it into words at build time ("ONI SPOM small gasses").
+// Real alt text and empty (decorative) alts are left alone.
+function remarkReadableImageAlt() {
+  const visit = (/** @type {any} */ node) => {
+    if (node.type === 'image' && typeof node.alt === 'string') {
+      const m = node.alt.match(/^(.*)\.(png|jpe?g|gif|webp|avif|svg)$/i);
+      if (m) node.alt = m[1].replace(/[_\-\s]+/g, ' ').trim();
+    }
+    if (Array.isArray(node.children)) node.children.forEach(visit);
+  };
+  return (/** @type {any} */ tree) => visit(tree);
+}
+
 export default defineConfig({
   site: SITE,
   base: BASE,
@@ -70,7 +85,7 @@ export default defineConfig({
   // Astro 6.4+ takes extra remark/rehype plugins under `processor`. `unified()`
   // from @astrojs/markdown-remark keeps the default pipeline (GFM, Smartypants)
   // and Starlight's own markdown plugins, adding ours on top.
-  markdown: { processor: unified({ remarkPlugins: [remarkRelativeMdLinks] }) },
+  markdown: { processor: unified({ remarkPlugins: [remarkRelativeMdLinks, remarkReadableImageAlt] }) },
   integrations: [
     // Listed explicitly (Starlight then skips its built-in one) so the sitemap
     // can leave out noindex/duplicate pages (src/seo.mjs) and carry <lastmod>.
@@ -120,7 +135,6 @@ export default defineConfig({
               slug: 'complete-beginners-completely-incomplete-guide-to-oxygen-not-included',
             },
             { label: "Things I wish I'd known", slug: 'things-i-wish-id-known-when-i-started' },
-            { label: 'Builds overview', slug: 'builds' },
             { label: 'Base game vs Spaced Out', slug: 'base-game-versus-spaced-out-dlc' },
           ],
         },
@@ -161,8 +175,8 @@ export default defineConfig({
           label: 'Cooling & heat',
           items: [
             { label: 'Heat transfer basics', slug: 'heat-transfer-basics' },
-            { label: 'Anti-entropy thermo-nullifier (AETN)', slug: 'anti-entropy-thermo-nullifier' },
-            { label: 'AETN cooling loop', slug: 'anti-entropy-thermo-nullifier-cooling' },
+            { label: 'AETN cooling loop (build)', slug: 'anti-entropy-thermo-nullifier' },
+            { label: 'AETN cooling (guide)', slug: 'anti-entropy-thermo-nullifier-cooling' },
             { label: 'Aquatuner + steam turbine loop', slug: 'aquatuner-steam-turbine-cooling-loo' },
             { label: 'Thermo aquatuner cooling loop', slug: 'thermo-aquatuner-steam-turbine-cooling-loop' },
           ],
@@ -207,6 +221,8 @@ export default defineConfig({
             { label: 'The early game (draft)', slug: 'copy-of-the-early-game' },
             { label: 'Getting to space (draft)', slug: 'copy-of-getting-more-water' },
             { label: 'Work in progress', slug: 'copy-of-wip' },
+            // The original /builds page holds an unfinished power primer, not a builds index.
+            { label: 'Power basics (unfinished)', slug: 'builds' },
           ],
         },
         {

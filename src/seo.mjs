@@ -22,6 +22,13 @@ export const CANONICAL_OVERRIDES = {
  */
 export const NOINDEX = ['guides', 'copy-of-wip', '404'];
 
+/**
+ * Pages kept out of the on-site search index: `home` returned every homepage
+ * hit twice, and `guides` has no content.
+ * @type {string[]}
+ */
+export const SEARCH_EXCLUDE = ['home', 'guides'];
+
 /** Appended to guide <title>s that don't already name the game. */
 export const GAME_NAME = 'Oxygen Not Included';
 

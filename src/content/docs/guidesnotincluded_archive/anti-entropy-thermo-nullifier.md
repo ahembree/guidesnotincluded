@@ -1,6 +1,6 @@
 ---
 title: "Anti entropy thermo-nullifier cooling loop"
-description: "Anti entropy thermo-nullifier cooling loop"
+description: "This design uses a conductive door controlled by a thermo sensor to keep a body of liquid at the desired temperature. It works well for instance with a SPOM\u2026"
 source_url: https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier
 archived: 2025-07-17
 archive_snapshot: https://web.archive.org/web/20250717145027id_/https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier

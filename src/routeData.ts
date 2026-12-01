@@ -3,7 +3,7 @@
 // (title, canonical, og:url) and adds the robots directive. The extra social
 // and JSON-LD tags live in src/components/Head.astro.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
-import { CANONICAL_OVERRIDES, GAME_NAME, NOINDEX } from './seo.mjs';
+import { CANONICAL_OVERRIDES, GAME_NAME, NOINDEX, SEARCH_EXCLUDE } from './seo.mjs';
 
 const SITE_NAME = 'Guides Not Included';
 
@@ -11,6 +11,8 @@ export const onRequest = defineRouteMiddleware((context) => {
   const route = context.locals.starlightRoute;
   const { head, id } = route;
   const title = route.entry.data.title;
+
+  if (SEARCH_EXCLUDE.includes(id)) route.entry.data.pagefind = false;
 
   // Most guide titles ("Liquid lock", "SPOM, 1kg/s") never name the game, so
   // searches for "oxygen not included <topic>" had nothing to match in <title>.
