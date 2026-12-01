@@ -161,6 +161,13 @@ See `RUNBOOK.md` for the end-to-end procedure.
   a guide doesn't produce a page, `404.html` is missing, or any internal
   link/image/asset under the base path doesn't resolve. Keep these checks when
   changing the site; extend them rather than weaken them.
+- **SEO** policy lives in `src/seo.mjs` (which pages are `noindex`, which are
+  duplicates canonicalised to a primary copy). `src/routeData.ts` (Starlight
+  route middleware) applies it to `<title>`/canonical/robots,
+  `src/components/Head.astro` adds social tags + JSON-LD, and the explicit
+  `@astrojs/sitemap` integration in `astro.config.mjs` filters the sitemap and
+  sets `<lastmod>` from each page's `archived` date. `pnpm validate` enforces
+  all of it; update `src/seo.mjs` when pages are added or removed.
 - Deploy builds with `withastro/action` (Astro). Archived content carries dead links
   from the original site; Astro doesn't fail the build on them, so they don't
   block deploys.

@@ -11,6 +11,9 @@ importers:
       '@astrojs/markdown-remark':
         specifier: 7.3.10
         version: 7.3.10
+      '@astrojs/sitemap':
+        specifier: 3.7.6
+        version: 3.7.6
       '@astrojs/starlight':
         specifier: ^0.43.2
         version: 0.43.2(@astrojs/markdown-remark@7.3.10)(astro@7.4.13(@astrojs/markdown-remark@7.3.10)(@types/node@24.13.2)(esbuild@0.27.7)(yaml@2.9.1))(typescript@6.0.3)
@@ -2118,10 +2121,6 @@ packages:
 
   satteri@0.11.7:
     resolution: {integrity: sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==}
-
-  sax@1.6.0:
-    resolution: {integrity: sha512-6R3J5M4AcbtLUdZmRv2SygeVaM7IhrLXu9BmnOGmmACak8fiUtOsYNWUS4uK7upbmHIBbLBeFeI//477BKLBzA==}
-    engines: {node: '>=11.0.0'}
 
   sax@1.6.1:
     resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
@@ -5138,8 +5137,6 @@ snapshots:
       '@bruits/satteri-win32-arm64-msvc': 0.11.7
       '@bruits/satteri-win32-x64-msvc': 0.11.7
 
-  sax@1.6.0: {}
-
   sax@1.6.1: {}
 
   semver@7.8.6: {}
@@ -5205,7 +5202,7 @@ snapshots:
     dependencies:
       '@types/node': 24.13.2
       '@types/sax': 1.2.7
-      sax: 1.6.0
+      sax: 1.6.1
 
   smol-toml@1.9.1: {}
 

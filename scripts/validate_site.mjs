@@ -11,17 +11,25 @@
 //   2. Site integrity:
 //      - the custom 404 page and the home page exist;
 //      - every internal link, image and asset in dist/ resolves to a file.
+//   3. Search-engine metadata (policy in src/seo.mjs):
+//      - every page has a title, description, robots directive, one canonical
+//        URL, and a social image that resolves;
+//      - indexable pages carry valid JSON-LD and are self-canonical; noindex and
+//        duplicate pages are marked as such;
+//      - the sitemap lists exactly the indexable pages; robots.txt points at it.
 //
 // Usage: node scripts/validate_site.mjs   (from the repo root, after a build)
 // Exits non-zero with a list of problems if any check fails.
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { CANONICAL_OVERRIDES, NOINDEX, isIndexable } from '../src/seo.mjs';
 
 const ROOT = process.cwd();
 const ARCHIVE = path.join(ROOT, 'src/content/docs/guidesnotincluded_archive');
 const DIST = path.join(ROOT, 'dist');
 const BASE = '/guidesnotincluded/';
+const ORIGIN = 'https://ahembree.github.io';
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -82,6 +90,7 @@ if (!existsSync(DIST)) {
     /patreon\.com|ko-fi\.com|buymeacoffee\.com/i,
   ];
 
+  const indexable = new Set();
   for (const file of html) {
     const page = readFileSync(file, 'utf8');
     const name = rel(file);
@@ -108,6 +117,70 @@ if (!existsSync(DIST)) {
         existsSync(path.join(target, 'index.html'));
       if (!ok) fail(`${name}: broken internal link/asset ${raw}`);
     }
+
+    // --- 3a. Search-engine metadata ------------------------------------------
+    const relPath = path.relative(DIST, file).split(path.sep).join('/');
+    const slug = relPath === '404.html' ? '404' : relPath.replace(/(^|\/)index\.html$/, '');
+    const pageUrl = `${ORIGIN}${BASE}${slug ? `${slug}/` : ''}`;
+    const attr = (re) => page.match(re)?.[1];
+
+    if (!/<title>[^<]+<\/title>/.test(page)) fail(`${name}: missing <title>`);
+    if (!attr(/<meta name="description" content="([^"]+)"/)) fail(`${name}: missing meta description`);
+
+    const robots = page.match(/<meta name="robots" content="([^"]*)"/g) ?? [];
+    if (robots.length !== 1) fail(`${name}: expected exactly one robots meta tag, found ${robots.length}`);
+    const noindex = robots.some((r) => r.includes('noindex'));
+    if (noindex !== NOINDEX.includes(slug)) {
+      fail(`${name}: robots is ${noindex ? 'noindex' : 'indexable'} but src/seo.mjs says otherwise`);
+    }
+
+    const ogImage = attr(/<meta property="og:image" content="([^"]+)"/);
+    if (!ogImage?.startsWith(ORIGIN + BASE)) fail(`${name}: og:image missing or not an absolute site URL`);
+    else if (!existsSync(path.join(DIST, ogImage.slice((ORIGIN + BASE).length)))) {
+      fail(`${name}: og:image does not resolve: ${ogImage}`);
+    }
+
+    if (slug !== '404') {
+      const canon = [...page.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
+      const target = CANONICAL_OVERRIDES[slug];
+      const want = target === undefined ? pageUrl : `${ORIGIN}${BASE}${target ? `${target}/` : ''}`;
+      if (canon.length !== 1 || canon[0] !== want) {
+        fail(`${name}: canonical should be ${want}, found ${canon.join(', ') || 'none'}`);
+      }
+    }
+
+    const ld = page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+    if (isIndexable(slug)) {
+      indexable.add(pageUrl);
+      try {
+        const graph = JSON.parse(ld ?? '')['@graph'];
+        const types = graph.map((n) => n['@type']);
+        const need = slug === '' ? ['WebSite'] : ['WebSite', 'Article', 'BreadcrumbList'];
+        for (const t of need) if (!types.includes(t)) fail(`${name}: JSON-LD is missing ${t}`);
+        // Attribution (BY) must stay machine-readable too.
+        if (!ld.includes('Some Random Finn') || !ld.includes('creativecommons.org/licenses/by-nc-sa/4.0/')) {
+          fail(`${name}: JSON-LD lost the author/licence attribution`);
+        }
+      } catch {
+        fail(`${name}: JSON-LD missing or invalid`);
+      }
+    } else if (ld) {
+      fail(`${name}: noindex/duplicate page should not carry JSON-LD`);
+    }
+  }
+
+  // --- 3b. Sitemap lists exactly the indexable pages; robots.txt links it -----
+  const sitemapFile = path.join(DIST, 'sitemap-0.xml');
+  if (!existsSync(sitemapFile) || !existsSync(path.join(DIST, 'sitemap-index.xml'))) {
+    fail('sitemap-index.xml / sitemap-0.xml was not built');
+  } else {
+    const locs = new Set([...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+    for (const u of indexable) if (!locs.has(u)) fail(`sitemap: indexable page missing: ${u}`);
+    for (const u of locs) if (!indexable.has(u)) fail(`sitemap: lists a noindex/duplicate/unknown page: ${u}`);
+  }
+  const robotsTxt = existsSync(path.join(DIST, 'robots.txt')) ? readFileSync(path.join(DIST, 'robots.txt'), 'utf8') : '';
+  if (!robotsTxt.includes(`Sitemap: ${ORIGIN}${BASE}sitemap-index.xml`)) {
+    fail('robots.txt is missing or does not point at the sitemap');
   }
 }
 

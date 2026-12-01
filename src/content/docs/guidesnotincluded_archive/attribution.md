@@ -1,5 +1,6 @@
 ---
 title: "Attribution & licensing"
+description: "Who wrote these Oxygen Not Included guides, how this unofficial non-commercial archive was restored from the Internet Archive, and the CC BY-NC-SA 4.0 licence terms."
 ---
 
 This is an **unofficial, non-commercial community archive** of

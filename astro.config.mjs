@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT
 // @ts-check
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, passthroughImageService } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
+import { isIndexable } from './src/seo.mjs';
 
 // Deployed as a GitHub project page, so the site lives under a /base/ subpath.
 const SITE = 'https://ahembree.github.io';
@@ -44,6 +47,20 @@ function remarkRelativeMdLinks() {
   };
 }
 
+// Sitemap <lastmod>: each page's Wayback capture date (`archived` front matter),
+// the only date the archive knows. Keyed by slug ('' = home page).
+const ARCHIVE_DIR = 'src/content/docs/guidesnotincluded_archive';
+const lastmod = Object.fromEntries(
+  readdirSync(ARCHIVE_DIR)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const m = readFileSync(path.join(ARCHIVE_DIR, f), 'utf8').match(/^archived:\s*(\d{4}-\d{2}-\d{2})/m);
+      return [f === 'index.md' ? '' : f.slice(0, -3), m?.[1]];
+    })
+);
+const slugOf = (/** @type {string} */ url) =>
+  new URL(url).pathname.slice(BASE.length).replace(/^\/|\/$/g, '');
+
 export default defineConfig({
   site: SITE,
   base: BASE,
@@ -55,6 +72,15 @@ export default defineConfig({
   // and Starlight's own markdown plugins, adding ours on top.
   markdown: { processor: unified({ remarkPlugins: [remarkRelativeMdLinks] }) },
   integrations: [
+    // Listed explicitly (Starlight then skips its built-in one) so the sitemap
+    // can leave out noindex/duplicate pages (src/seo.mjs) and carry <lastmod>.
+    sitemap({
+      filter: (page) => isIndexable(slugOf(page)),
+      serialize: (item) => {
+        const date = lastmod[slugOf(item.url)];
+        return date ? { ...item, lastmod: date } : item;
+      },
+    }),
     starlight({
       title: 'Guides Not Included',
       description:
@@ -65,6 +91,8 @@ export default defineConfig({
       // The custom 404 page is src/pages/404.astro (uses <StarlightPage>).
       disable404Route: true,
       customCss: ['./src/styles/custom.css'],
+      // Per-route <head> tweaks for search engines (title, canonical, robots).
+      routeMiddleware: './src/routeData.ts',
       social: [
         {
           icon: 'github',
