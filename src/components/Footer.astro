@@ -6,15 +6,21 @@
 // each page's Markdown body and renders above this automatically.
 import Default from '@astrojs/starlight/components/Footer.astro';
 
+// The original domain is offline and could be re-registered by a third party,
+// so it is never linked: the name is shown defanged and the link goes to the
+// Internet Archive's copy instead.
+const wayback = 'https://web.archive.org/web/2025/https://www.guidesnotincluded.com/';
 const attribution = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/attribution/`;
 ---
 
 <Default><slot /></Default>
 
 <div class="gni-copyright">
-  Guides © Some Random Finn
-  (<a href="https://www.guidesnotincluded.com/">guidesnotincluded.com</a>), licensed{' '}
+  Guides © Some Random Finn (guidesnotincluded[.]com —{' '}
+  <a href={wayback}>Wayback Machine copy</a>), licensed{' '}
   <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.
+  <strong>Security note:</strong> the original site is offline and its domain may no longer belong
+  to the author, so it is shown defanged and unlinked (<a href={`${attribution}#the-original-domain`}>details</a>).
   Non-commercial archive via the Internet Archive — game imagery © Klei Entertainment.
   See <a href={attribution}>Attribution &amp; licensing</a>.
 </div>

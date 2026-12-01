@@ -26,8 +26,12 @@ doubt err toward *more* attribution, never less:
 
 - **Attribution (BY) — never strip it.** Every crawled page carries an
   attribution footer emitted by `convert_capture` in `scripts/crawl_archive.py`
-  (credits the author, links the original URL + Wayback snapshot, links the
-  licence, and states the page was reformatted). The site also renders a
+  (credits the author, names the original URL, links the Wayback snapshot and
+  the licence, and states the page was reformatted). **The original domain is
+  offline and could be re-registered, so it is never a clickable link:** it is
+  written defanged (`guidesnotincluded[.]com`) with a security note, and the
+  link goes to the Wayback *replay* URL (not the raw `id_` capture). The same
+  applies to the site footer and `attribution.md`; `pnpm validate` enforces it. The site also renders a
   site-wide copyright footer (`src/components/Footer.astro`). Do **not** remove, gate, or empty either,
   and if you change the crawler/conversion the per-page footer must still be
   emitted on **every** page. Preserve the in-page build credits too (Francis

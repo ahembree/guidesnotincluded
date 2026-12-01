@@ -48,6 +48,8 @@ const FOOTER_PARTS = [
   'Original work © Some Random Finn',
   'https://creativecommons.org/licenses/by-nc-sa/4.0/',
   'https://web.archive.org/web/', // Wayback snapshot link (provenance)
+  '`https://www.guidesnotincluded[.]com', // original URL credited, defanged + unlinked
+  '**Security note:**', // why it is not a link
   'Reformatted from HTML to Markdown', // "indicate changes"
   '[Attribution & licensing](attribution.md)',
 ];
@@ -57,6 +59,12 @@ for (const f of guides) {
   const text = readFileSync(path.join(ARCHIVE, f), 'utf8');
   const missing = FOOTER_PARTS.filter((s) => !text.includes(s));
   if (missing.length) fail(`${f}: per-page attribution footer is missing: ${missing.join(' | ')}`);
+  // The original domain is offline and could be re-registered: never link it,
+  // and link the Wayback replay rather than the raw `id_` capture (whose links
+  // point back at the live domain).
+  const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
+  if (/\]\(https?:\/\/(www\.)?guidesnotincluded\.com/i.test(body)) fail(`${f}: links to the original (offline) domain`);
+  if (/\]\(https:\/\/web\.archive\.org\/web\/\d+id_\//.test(body)) fail(`${f}: links a raw id_ Wayback capture; use the replay URL`);
 }
 if (!existsSync(path.join(ARCHIVE, 'attribution.md'))) fail('attribution.md (licence page) is missing');
 
@@ -98,6 +106,14 @@ if (!existsSync(DIST)) {
     // --- 1b. Site-wide copyright footer on every page ------------------------
     if (!page.includes('class="gni-copyright"') || !page.includes('CC BY-NC-SA 4.0') || !page.includes('Some Random Finn')) {
       fail(`${name}: site-wide copyright footer (Footer.astro) is missing`);
+    }
+
+    // --- 1b'. The offline original domain is never a live link -------------------
+    if (/href="https?:\/\/(www\.)?guidesnotincluded\.com/i.test(page)) {
+      fail(`${name}: links to the original (offline) domain; show it defanged and link the Wayback copy`);
+    }
+    if (!page.includes('guidesnotincluded[.]com') || !page.includes('Security note:')) {
+      fail(`${name}: defanged original domain / security note is missing`);
     }
 
     // --- 1c. No monetisation / ad-tech ----------------------------------------

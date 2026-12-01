@@ -74,6 +74,13 @@ class Capture:
         """Raw (toolbar-free) capture URL."""
         return f"{WAYBACK}/web/{self.timestamp}id_/{self.original}"
 
+    @property
+    def replay_url(self) -> str:
+        """Reader-facing capture URL. Unlike the raw ``id_`` capture, the
+        replay rewrites the page's links to stay inside the Wayback Machine
+        instead of pointing at the (offline, possibly re-registered) domain."""
+        return f"{WAYBACK}/web/{self.timestamp}/{self.original}"
+
 
 @dataclass
 class CrawlStats:
@@ -729,11 +736,19 @@ def convert_capture(
     # Per-page attribution footer (CC BY-NC-SA: credit the source, link the
     # licence, and indicate that the page was reformatted from the archive).
     attr_link = "../" * rel_md_path.count("/") + "attribution.md"
+    # The original domain is offline and may be re-registered by a third party,
+    # so its URL is credited in full but defanged and never made a link; the
+    # reader-facing link is the Wayback replay of the capture.
+    defanged = cap.original.replace(".com", "[.]com")
     attribution = (
         "\n\n---\n\n"
-        f"*Archived from [{cap.original}]({cap.original}) "
-        f"([Wayback Machine snapshot]({cap.raw_url})). "
-        "Original work © Some Random Finn / guidesnotincluded.com, licensed "
+        f"*Archived from `{defanged}` via its "
+        f"[Wayback Machine snapshot]({cap.replay_url}). "
+        "**Security note:** the original site is offline and its domain may no "
+        "longer belong to the author, so the address is shown defanged and "
+        "unlinked — use the snapshot instead "
+        f"([details]({attr_link}#the-original-domain)). "
+        "Original work © Some Random Finn / guidesnotincluded\\[.\\]com, licensed "
         "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). "
         "Reformatted from HTML to Markdown for this non-commercial community "
         f"archive — see [Attribution & licensing]({attr_link}).*\n"

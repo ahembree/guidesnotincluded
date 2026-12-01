@@ -4,15 +4,29 @@ description: "Who wrote these Oxygen Not Included guides, how this unofficial no
 ---
 
 This is an **unofficial, non-commercial community archive** of
-[guidesnotincluded.com](https://web.archive.org/web/2025/https://www.guidesnotincluded.com/),
+[guidesnotincluded\[.\]com](https://web.archive.org/web/2025/https://www.guidesnotincluded.com/),
 an *Oxygen Not Included* guides site created by **Some Random Finn**. The
 original site is offline; these pages were rebuilt from the
 [Internet Archive](https://web.archive.org/) and reformatted from the original
 Wix HTML into Markdown.
 
+## The original domain
+
+:::caution[Security note: don't visit the original address]
+The original site is **offline**, and this archive cannot confirm that its
+domain still belongs to the author. A lapsed domain can be re-registered by
+anyone and used for phishing, malware, or ads. For that reason the original
+address is always written **defanged** (`guidesnotincluded[.]com`) and is
+**never a clickable link** on this site. To see a page as the author published
+it, use the Wayback Machine snapshot linked in that page's footer, or the
+[archived home page](https://web.archive.org/web/2025/https://www.guidesnotincluded.com/).
+The original addresses are still shown in full, so every page stays credited
+to its source.
+:::
+
 ## Original author
 
-All guide text is the work of **Some Random Finn** (guidesnotincluded.com).
+All guide text is the work of **Some Random Finn** (guidesnotincluded\[.\]com).
 In their own words from the site:
 
 > "Hiya, I'm some random Finn. […] The resources, guides and builds put together
@@ -32,8 +46,8 @@ Their statement, preserved on the
 
 This archive redistributes that text under the same licence:
 
-- **Attribution** — credit Some Random Finn / guidesnotincluded.com. Each page
-  links back to its original URL and the Wayback snapshot it was built from.
+- **Attribution** — credit Some Random Finn / guidesnotincluded\[.\]com. Each
+  page names its original URL and links the Wayback snapshot it was built from.
 - **NonCommercial** — this archive carries no ads and is not monetised; please
   don't reuse the content commercially.
 - **ShareAlike** — this reformatted archive is itself offered under CC BY-NC-SA
