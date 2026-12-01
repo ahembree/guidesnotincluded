@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          # Full history: the per-page "last edited" dates come from git log.
+          fetch-depth: 0
       - name: Install, build, and upload the Astro site
         # Detects the package manager from the lockfile, runs the build, and
         # uploads ./dist as the GitHub Pages artifact. Archived content can carry

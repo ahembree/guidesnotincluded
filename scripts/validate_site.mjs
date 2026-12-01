@@ -99,6 +99,7 @@ if (!existsSync(DIST)) {
   ];
 
   const indexable = new Set();
+  const editedDates = new Set();
   for (const file of html) {
     const page = readFileSync(file, 'utf8');
     const name = rel(file);
@@ -165,6 +166,13 @@ if (!existsSync(DIST)) {
       }
     }
 
+    // Every page except the 404 shows its "last edited" date (from git history).
+    if (slug !== '404') {
+      const edited = page.match(/Last edited in this archive:\s*<time datetime="(\d{4}-\d{2}-\d{2})/);
+      if (!edited) fail(`${name}: "Last edited in this archive" date is missing`);
+      else editedDates.add(edited[1]);
+    }
+
     // Search-excluded pages must not be indexed by Pagefind; all others must.
     if (slug !== '404' && page.includes('data-pagefind-body') === SEARCH_EXCLUDE.includes(slug)) {
       fail(`${name}: on-site search indexing does not match SEARCH_EXCLUDE in src/seo.mjs`);
@@ -198,6 +206,11 @@ if (!existsSync(DIST)) {
     } else if (ld) {
       fail(`${name}: noindex/duplicate page should not carry JSON-LD`);
     }
+  }
+
+  // A shallow clone gives every page the date of the newest commit; warn loudly.
+  if (existsSync(path.join(ROOT, '.git', 'shallow'))) {
+    fail('repository is a shallow clone, so "last edited" dates are wrong; check out with fetch-depth: 0');
   }
 
   // --- 3b. Sitemap lists exactly the indexable pages; robots.txt links it -----

@@ -101,7 +101,11 @@ export default defineConfig({
       description:
         'An archived copy of guidesnotincluded.com — Oxygen Not Included builds, ' +
         'guides, and resources. Restored from the Internet Archive.',
-      lastUpdated: false,
+      // Shows when each page's file was last changed in this repository (from git
+      // history, so CI must check out with full history: fetch-depth 0). Labelled
+      // "Last edited in this archive" in src/content/i18n/en.json so it isn't
+      // mistaken for the author's own edit date.
+      lastUpdated: true,
       pagination: false,
       // The custom 404 page is src/pages/404.astro (uses <StarlightPage>).
       disable404Route: true,

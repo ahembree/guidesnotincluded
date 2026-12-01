@@ -175,6 +175,10 @@ See `RUNBOOK.md` for the end-to-end procedure.
   there keeps duplicate/empty pages out of the on-site (Pagefind) search.
 - Image alt text in the archive is the upload filename; `remarkReadableImageAlt`
   in `astro.config.mjs` turns it into words at build time (content untouched).
+- Each page shows "Last edited in this archive: <date>" (Starlight `lastUpdated`,
+  label in `src/content/i18n/en.json`), taken from the file's last git commit —
+  so both workflows check out with `fetch-depth: 0`. It is the archive's edit
+  date, not the author's; the Wayback capture date stays in `archived`.
 - Deploy builds with `withastro/action` (Astro). Archived content carries dead links
   from the original site; Astro doesn't fail the build on them, so they don't
   block deploys.
