@@ -11,6 +11,10 @@ import Default from '@astrojs/starlight/components/Head.astro';
 const route = Astro.locals.starlightRoute;
 const data = route.entry.data;
 const isHome = route.id === '';
+// The 404 page (src/pages/404.astro) is project UI, not one of the author's
+// guides: don't credit it to the author/licence in JSON-LD, and keep it out of
+// search indexes.
+const is404 = route.id === '404';
 
 const siteName = 'Guides Not Included';
 const siteDesc =
@@ -61,7 +65,8 @@ const jsonLd = {
 <meta property="og:image:height" content="630" />
 <meta name="twitter:image" content={ogImage} />
 {modified && <meta property="article:modified_time" content={modified} />}
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+{is404 && <meta name="robots" content="noindex" />}
+{!is404 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 {/* Click-to-zoom lightbox for the build screenshots (replaces mkdocs-glightbox). */}
 <script>

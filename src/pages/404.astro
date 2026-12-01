@@ -1,0 +1,33 @@
+---
+// SPDX-License-Identifier: MIT
+// Custom 404 page (project-authored, not archived content). Lives in src/pages
+// rather than the docs collection so it doesn't collide with Starlight's
+// [...slug] catch-all; Starlight's built-in 404 route is turned off via
+// `disable404Route` in astro.config.mjs. The message text comes from the i18n
+// collection (src/content/i18n/en.json, key `404.text`).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Page not found',
+    template: 'splash',
+    editUrl: false,
+    pagefind: false,
+    hero: {
+      title: 'Page not found',
+      tagline: Astro.locals.t('404.text'),
+      actions: [
+        { text: 'Back to the guides', link: base, icon: 'right-arrow' },
+        {
+          text: 'Search the Wayback Machine',
+          link: 'https://web.archive.org/web/*/guidesnotincluded.com/*',
+          icon: 'external',
+          variant: 'minimal',
+        },
+      ],
+    },
+  }}
+/>

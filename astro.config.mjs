@@ -50,7 +50,7 @@ export default defineConfig({
   // The archive's images are already web-optimised AVIF from the original Wix
   // site; serve them as-is instead of re-encoding ~460 files on every build.
   image: { service: passthroughImageService() },
-  // Astro 6.4 moved extra remark/rehype plugins under `processor`. `unified()`
+  // Astro 6.4+ takes extra remark/rehype plugins under `processor`. `unified()`
   // from @astrojs/markdown-remark keeps the default pipeline (GFM, Smartypants)
   // and Starlight's own markdown plugins, adding ours on top.
   markdown: { processor: unified({ remarkPlugins: [remarkRelativeMdLinks] }) },
@@ -60,9 +60,10 @@ export default defineConfig({
       description:
         'An archived copy of guidesnotincluded.com — Oxygen Not Included builds, ' +
         'guides, and resources. Restored from the Internet Archive.',
-      tagline: 'An Oxygen Not Included guides archive',
       lastUpdated: false,
       pagination: false,
+      // The custom 404 page is src/pages/404.astro (uses <StarlightPage>).
+      disable404Route: true,
       customCss: ['./src/styles/custom.css'],
       social: [
         {

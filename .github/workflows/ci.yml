@@ -1,0 +1,65 @@
+name: CI
+
+# Validates pull requests before merge: the same build the deploy workflow runs,
+# plus type-checking and licence/integrity checks on the built site.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Version comes from package.json `packageManager`.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      # Same Node major as withastro/action@v6 (used by deploy.yml).
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # --frozen-lockfile fails if pnpm-lock.yaml is out of sync with
+      # package.json. The supply-chain policy in pnpm-workspace.yaml (release-age
+      # cooldown, build-script allow-list) is enforced by the install itself.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check dependency specifiers (registry only)
+        run: |
+          node -e '
+            const pkg = require("./package.json");
+            const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+            const bad = Object.entries(deps).filter(([, v]) =>
+              /^(git|github:|git\+|https?:|file:|link:|npm:)|\//.test(v));
+            if (bad.length) {
+              console.error("Non-registry dependency specifiers are not allowed:", bad);
+              process.exit(1);
+            }
+            console.log("All dependency specifiers resolve from the npm registry.");
+          '
+
+      - name: Type-check (astro check)
+        run: pnpm check
+
+      - name: Build site
+        run: pnpm build
+
+      - name: Validate built site (attribution, NC, links, assets)
+        run: pnpm validate
+
+      - name: Check crawler compiles
+        run: python3 -m py_compile scripts/crawl_archive.py

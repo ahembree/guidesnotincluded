@@ -81,6 +81,8 @@ add monetisation, or relicense, **stop and flag it** rather than proceeding.
 pnpm install                               # site-build deps (pnpm 11)
 pnpm dev            # http://localhost:4321/guidesnotincluded/
 pnpm build          # outputs ./dist (gitignored)
+pnpm check          # astro check (type-check .astro/.ts; needs TypeScript 6)
+pnpm validate       # post-build checks on ./dist (run after pnpm build)
 
 # --- Crawler: ONE-TIME, already run. Only to refresh content from the Wayback
 #     Machine. Python deps are separate from the site build. ---
@@ -93,7 +95,7 @@ python3 scripts/crawl_archive.py --domain guidesnotincluded.com
 ```
 
 Crawler flags worth knowing: `--limit N`, `--no-assets`, `--no-subdomains`,
-`--sleep S`, `--docs-dir DIR`. There is no test suite; the crawler's offline
+`--sleep S`, `--docs-dir DIR`. There is no crawler test suite; the crawler's offline
 logic is validated ad hoc (see the smoke-test pattern in git history).
 
 ## Network access is the usual blocker
@@ -151,7 +153,15 @@ See `RUNBOOK.md` for the end-to-end procedure.
 
 ## Conventions / gotchas
 
-- CI builds with `withastro/action` (Astro). Archived content carries dead links
+- **PR CI** (`.github/workflows/ci.yml`, on every pull request): frozen-lockfile
+  install, registry-only dependency check, `pnpm check`, `pnpm build`,
+  `pnpm validate`, and a `py_compile` of the crawler. `scripts/validate_site.mjs`
+  fails the PR if any archived guide loses its per-page attribution footer, any
+  built page lacks the site footer, ad/analytics/monetisation code appears (NC),
+  a guide doesn't produce a page, `404.html` is missing, or any internal
+  link/image/asset under the base path doesn't resolve. Keep these checks when
+  changing the site; extend them rather than weaken them.
+- Deploy builds with `withastro/action` (Astro). Archived content carries dead links
   from the original site; Astro doesn't fail the build on them, so they don't
   block deploys.
 - **Package manager is pnpm 11** (pinned via `package.json` `packageManager`;
