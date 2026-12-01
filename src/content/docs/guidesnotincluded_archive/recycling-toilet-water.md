@@ -1,6 +1,6 @@
 ---
 title: "Recycling toilet water"
-description: "The liquid overflow mechanism"
+description: "The goal is to take the polluted, germy water from our bathrooms and turn it into clean, germ-free water that we then feed back to our bathrooms. When done\u2026"
 source_url: https://www.guidesnotincluded.com/recycling-toilet-water
 archived: 2025-07-31
 archive_snapshot: https://web.archive.org/web/20250731071301id_/https://www.guidesnotincluded.com/recycling-toilet-water
@@ -412,4 +412,4 @@ You can put the liquid bridge overflow mechanism before your chlorine room if yo
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/recycling-toilet-water](https://www.guidesnotincluded.com/recycling-toilet-water) ([Wayback Machine snapshot](https://web.archive.org/web/20250731071301id_/https://www.guidesnotincluded.com/recycling-toilet-water)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/recycling-toilet-water` via its [Wayback Machine snapshot](https://web.archive.org/web/20250731071301/https://www.guidesnotincluded.com/recycling-toilet-water). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

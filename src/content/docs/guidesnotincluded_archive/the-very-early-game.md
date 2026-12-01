@@ -1,6 +1,6 @@
 ---
 title: "The very early game"
-description: "Press the space bar, look around"
+description: "There's a separate guide, Choosing Duplicants, that covers some basics about dupe selection."
 source_url: https://www.guidesnotincluded.com/the-very-early-game
 archived: 2025-07-31
 archive_snapshot: https://web.archive.org/web/20250731065451id_/https://www.guidesnotincluded.com/the-very-early-game
@@ -625,4 +625,4 @@ It's a start. Power, oxygen, bathrooms, bedroom and research room sorted.
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/the-very-early-game](https://www.guidesnotincluded.com/the-very-early-game) ([Wayback Machine snapshot](https://web.archive.org/web/20250731065451id_/https://www.guidesnotincluded.com/the-very-early-game)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/the-very-early-game` via its [Wayback Machine snapshot](https://web.archive.org/web/20250731065451/https://www.guidesnotincluded.com/the-very-early-game). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

@@ -1,6 +1,6 @@
 ---
 title: "Liquid hydrogen & oxygen"
-description: "LIQUID HYDROGEN & OXYGEN, SMALL"
+description: "In these pictures, the liquid oxygen is on the left and liquid hydrogen on the right."
 source_url: https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small
 archived: 2025-05-19
 archive_snapshot: https://web.archive.org/web/20250519042908id_/https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small
@@ -74,4 +74,4 @@ Source: "Liquid Oxygen and Hydrogen : Tutorial nuggets : Oxygen not included", b
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small](https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small) ([Wayback Machine snapshot](https://web.archive.org/web/20250519042908id_/https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/liquid-hydrogen-oxygen-small` via its [Wayback Machine snapshot](https://web.archive.org/web/20250519042908/https://www.guidesnotincluded.com/liquid-hydrogen-oxygen-small). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

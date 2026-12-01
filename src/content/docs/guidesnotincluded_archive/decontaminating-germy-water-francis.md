@@ -1,6 +1,6 @@
 ---
 title: "Decontaminating germy water"
-description: "Decontaminating germy water"
+description: "This design uses an overflow mechanism combined with a sensor and a liquid shutoff to make sure germy water is in chlorine long enough that all germs are\u2026"
 source_url: https://www.guidesnotincluded.com/decontaminating-germy-water-francis
 archived: 2025-08-19
 archive_snapshot: https://web.archive.org/web/20250819112851id_/https://www.guidesnotincluded.com/decontaminating-germy-water-francis
@@ -28,4 +28,4 @@ Guides: For a video of this build, check Francis John's YouTube video. If you we
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/decontaminating-germy-water-francis](https://www.guidesnotincluded.com/decontaminating-germy-water-francis) ([Wayback Machine snapshot](https://web.archive.org/web/20250819112851id_/https://www.guidesnotincluded.com/decontaminating-germy-water-francis)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/decontaminating-germy-water-francis` via its [Wayback Machine snapshot](https://web.archive.org/web/20250819112851/https://www.guidesnotincluded.com/decontaminating-germy-water-francis). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

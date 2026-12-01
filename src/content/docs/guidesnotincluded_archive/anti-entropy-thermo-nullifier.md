@@ -1,6 +1,6 @@
 ---
 title: "Anti entropy thermo-nullifier cooling loop"
-description: "Anti entropy thermo-nullifier cooling loop"
+description: "This design uses a conductive door controlled by a thermo sensor to keep a body of liquid at the desired temperature. It works well for instance with a SPOM\u2026"
 source_url: https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier
 archived: 2025-07-17
 archive_snapshot: https://web.archive.org/web/20250717145027id_/https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier
@@ -32,4 +32,4 @@ You can further improve the temperature transfer by adding tempshift plates so t
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier](https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier) ([Wayback Machine snapshot](https://web.archive.org/web/20250717145027id_/https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/anti-entropy-thermo-nullifier` via its [Wayback Machine snapshot](https://web.archive.org/web/20250717145027/https://www.guidesnotincluded.com/anti-entropy-thermo-nullifier). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

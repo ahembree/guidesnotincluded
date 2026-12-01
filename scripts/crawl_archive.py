@@ -74,6 +74,13 @@ class Capture:
         """Raw (toolbar-free) capture URL."""
         return f"{WAYBACK}/web/{self.timestamp}id_/{self.original}"
 
+    @property
+    def replay_url(self) -> str:
+        """Reader-facing capture URL. Unlike the raw ``id_`` capture, the
+        replay rewrites the page's links to stay inside the Wayback Machine
+        instead of pointing at the (offline, possibly re-registered) domain."""
+        return f"{WAYBACK}/web/{self.timestamp}/{self.original}"
+
 
 @dataclass
 class CrawlStats:
@@ -375,6 +382,9 @@ def clean_archive_links(markdown: str) -> str:
         r"(\1)",
         markdown,
     )
+    # Wix splits a link's trailing punctuation into a second <a> with the same
+    # target ("[text](url)[.](url)"); fold it back into plain punctuation.
+    markdown = re.sub(r"(\[[^\]]+\]\(([^)\s]+)\))\[([.,;:!?])\]\(\2\)", r"\1\3", markdown)
     # Wix pads its layout with zero-width-space "empty paragraphs"; drop them.
     markdown = markdown.replace("​", "").replace("﻿", "")
     markdown = re.sub(r"[ \t]+\n", "\n", markdown)
@@ -462,9 +472,17 @@ def make_description(markdown: str, limit: int = 160) -> str:
             continue
         s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)       # drop inline images
         s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)    # links -> their text
+        s = re.sub(r"\\(.)", r"\1", s)                    # Markdown escapes
         s = re.sub(r"[*_`>#]", "", s)                     # emphasis / marks
         s = re.sub(r"\s+", " ", s).strip()
         if len(s) < 25:
+            continue
+        # Wix styles section labels as plain paragraphs, so a short line with
+        # no sentence punctuation is a pseudo-heading ("The stable (and room
+        # size)"), not a description; likewise credit and contents lines.
+        if len(s) < 60 and s[-1] not in ".!?":
+            continue
+        if s.lower().startswith(("source:", "contents")):
             continue
         if len(s) > limit:
             s = s[:limit].rsplit(" ", 1)[0].rstrip(",.;:—- ") + "…"
@@ -636,9 +654,12 @@ def download_assets(
                 if img.has_attr(attr):
                     del img[attr]
             # Wix wraps each image in a lightbox <a> pointing at the (now dead)
-            # full-size original; unwrap it so the image just renders.
+            # full-size original; unwrap it so the image just renders. Keep the
+            # link when it goes to another archived page (rewrite_internal_links
+            # has already made those relative .md paths).
             parent = img.parent
-            if parent is not None and parent.name == "a":
+            if (parent is not None and parent.name == "a"
+                    and not re.search(r"\.md(#.*)?$", parent.get("href") or "")):
                 parent.replace_with(img)
         except Exception as exc:  # noqa: BLE001
             stats.errors.append(f"asset {src}: {exc}")
@@ -715,11 +736,19 @@ def convert_capture(
     # Per-page attribution footer (CC BY-NC-SA: credit the source, link the
     # licence, and indicate that the page was reformatted from the archive).
     attr_link = "../" * rel_md_path.count("/") + "attribution.md"
+    # The original domain is offline and may be re-registered by a third party,
+    # so its URL is credited in full but defanged and never made a link; the
+    # reader-facing link is the Wayback replay of the capture.
+    defanged = cap.original.replace(".com", "[.]com")
     attribution = (
         "\n\n---\n\n"
-        f"*Archived from [{cap.original}]({cap.original}) "
-        f"([Wayback Machine snapshot]({cap.raw_url})). "
-        "Original work © Some Random Finn / guidesnotincluded.com, licensed "
+        f"*Archived from `{defanged}` via its "
+        f"[Wayback Machine snapshot]({cap.replay_url}). "
+        "**Security note:** the original site is offline and its domain may no "
+        "longer belong to the author, so the address is shown defanged and "
+        "unlinked — use the snapshot instead "
+        f"([details]({attr_link}#the-original-domain)). "
+        "Original work © Some Random Finn / guidesnotincluded\\[.\\]com, licensed "
         "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). "
         "Reformatted from HTML to Markdown for this non-commercial community "
         f"archive — see [Attribution & licensing]({attr_link}).*\n"

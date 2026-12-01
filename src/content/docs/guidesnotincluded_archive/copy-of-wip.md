@@ -1,6 +1,6 @@
 ---
 title: "WIP"
-description: "5) Get your research on with the Research Station"
+description: "Players tend to divide the game into the early game, mid game and late game. But exactly where people draw the lines between them varies. I have needed to draw\u2026"
 source_url: https://www.guidesnotincluded.com/copy-of-wip
 archived: 2025-04-27
 archive_snapshot: https://web.archive.org/web/20250427193257id_/https://www.guidesnotincluded.com/copy-of-wip
@@ -395,4 +395,4 @@ You can free up dupes for other taks and have more power available in your power
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/copy-of-wip](https://www.guidesnotincluded.com/copy-of-wip) ([Wayback Machine snapshot](https://web.archive.org/web/20250427193257id_/https://www.guidesnotincluded.com/copy-of-wip)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/copy-of-wip` via its [Wayback Machine snapshot](https://web.archive.org/web/20250427193257/https://www.guidesnotincluded.com/copy-of-wip). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

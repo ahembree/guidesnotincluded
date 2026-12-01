@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Full history: the per-page "last edited" dates come from git log.
+          fetch-depth: 0
 
       # Version comes from package.json `packageManager`.
       - name: Set up pnpm

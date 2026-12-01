@@ -26,8 +26,12 @@ doubt err toward *more* attribution, never less:
 
 - **Attribution (BY) — never strip it.** Every crawled page carries an
   attribution footer emitted by `convert_capture` in `scripts/crawl_archive.py`
-  (credits the author, links the original URL + Wayback snapshot, links the
-  licence, and states the page was reformatted). The site also renders a
+  (credits the author, names the original URL, links the Wayback snapshot and
+  the licence, and states the page was reformatted). **The original domain is
+  offline and could be re-registered, so it is never a clickable link:** it is
+  written defanged (`guidesnotincluded[.]com`) with a security note, and the
+  link goes to the Wayback *replay* URL (not the raw `id_` capture). The same
+  applies to the site footer and `attribution.md`; `pnpm validate` enforces it. The site also renders a
   site-wide copyright footer (`src/components/Footer.astro`). Do **not** remove, gate, or empty either,
   and if you change the crawler/conversion the per-page footer must still be
   emitted on **every** page. Preserve the in-page build credits too (Francis
@@ -161,6 +165,22 @@ See `RUNBOOK.md` for the end-to-end procedure.
   a guide doesn't produce a page, `404.html` is missing, or any internal
   link/image/asset under the base path doesn't resolve. Keep these checks when
   changing the site; extend them rather than weaken them.
+- **SEO** policy lives in `src/seo.mjs` (which pages are `noindex`, which are
+  duplicates canonicalised to a primary copy). `src/routeData.ts` (Starlight
+  route middleware) applies it to `<title>`/canonical/robots,
+  `src/components/Head.astro` adds social tags + JSON-LD, and the explicit
+  `@astrojs/sitemap` integration in `astro.config.mjs` filters the sitemap and
+  sets `<lastmod>` from each page's `archived` date. `pnpm validate` enforces
+  all of it; update `src/seo.mjs` when pages are added or removed. `SEARCH_EXCLUDE`
+  there keeps duplicate/empty pages out of the on-site (Pagefind) search.
+- Image alt text in the archive is the upload filename; `remarkReadableImageAlt`
+  in `astro.config.mjs` turns it into words at build time (content untouched).
+- Each page shows "Last edited in this archive: <date>" (Starlight `lastUpdated`,
+  label in `src/content/i18n/en.json`), taken from the file's last git commit —
+  so both workflows check out with `fetch-depth: 0`. It is the archive's edit
+  date, not the author's; the Wayback capture date stays in `archived`.
+- Each page has an "Edit page" link (Starlight `editLink` in `astro.config.mjs`)
+  to its Markdown file on GitHub `main`; `pnpm validate` checks it.
 - Deploy builds with `withastro/action` (Astro). Archived content carries dead links
   from the original site; Astro doesn't fail the build on them, so they don't
   block deploys.

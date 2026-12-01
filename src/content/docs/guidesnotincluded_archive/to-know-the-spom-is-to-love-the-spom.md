@@ -1,6 +1,6 @@
 ---
 title: "Oxygen: the SPOM"
-description: "The Original SPOM (MK II)"
+description: "There are a few key moments in any Oxygen Not Included gamer's life. Moments that will forever change how you play the game. One such moment is likely to be\u2026"
 source_url: https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom
 archived: 2025-08-21
 archive_snapshot: https://web.archive.org/web/20250821073544id_/https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom
@@ -349,4 +349,4 @@ That's a stupid name. Note to self: never use that name for any reason ever. We 
 
 ---
 
-*Archived from [https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom](https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom) ([Wayback Machine snapshot](https://web.archive.org/web/20250821073544id_/https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom)). Original work © Some Random Finn / guidesnotincluded.com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*
+*Archived from `https://www.guidesnotincluded[.]com/to-know-the-spom-is-to-love-the-spom` via its [Wayback Machine snapshot](https://web.archive.org/web/20250821073544/https://www.guidesnotincluded.com/to-know-the-spom-is-to-love-the-spom). **Security note:** the original site is offline and its domain may no longer belong to the author, so the address is shown defanged and unlinked — use the snapshot instead ([details](attribution.md#the-original-domain)). Original work © Some Random Finn / guidesnotincluded\[.\]com, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Reformatted from HTML to Markdown for this non-commercial community archive — see [Attribution & licensing](attribution.md).*

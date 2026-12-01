@@ -7,14 +7,13 @@
 // carries the original author + CC BY-NC-SA licence in machine-readable form,
 // reinforcing attribution (see CLAUDE.md — licensing & attribution).
 import Default from '@astrojs/starlight/components/Head.astro';
+import { isIndexable } from '../seo.mjs';
 
 const route = Astro.locals.starlightRoute;
 const data = route.entry.data;
 const isHome = route.id === '';
-// The 404 page (src/pages/404.astro) is project UI, not one of the author's
-// guides: don't credit it to the author/licence in JSON-LD, and keep it out of
-// search indexes.
-const is404 = route.id === '404';
+// Robots directives, canonical overrides and the <title> suffix are applied in
+// src/routeData.ts; the policy (which pages are noindex/duplicates) is src/seo.mjs.
 
 const siteName = 'Guides Not Included';
 const siteDesc =
@@ -25,74 +24,156 @@ const pageTitle = isHome ? data.title : `${data.title} · ${siteName}`;
 const description = data.description ?? siteDesc;
 
 const baseNoSlash = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
 const canonical = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).href
   : Astro.url.href;
-const ogImage = Astro.site
-  ? new URL(`${baseNoSlash}/og-card.png`, Astro.site).href
-  : `${baseNoSlash}/og-card.png`;
+const homeUrl = abs(`${baseNoSlash}/`);
+const cardImage = abs(`${baseNoSlash}/og-card.png`);
+
+// Per-page social image: the crawler records each guide's lead screenshot in
+// the `image` front matter. Use it when it is a PNG/JPEG (social scrapers
+// don't read AVIF); otherwise fall back to the site card.
+const leadImages = import.meta.glob<{ default: ImageMetadata }>(
+  '../content/docs/guidesnotincluded_archive/assets/*.{png,jpg,jpeg}'
+);
+let og = { url: cardImage, width: 1200, height: 630 };
+if (data.image) {
+  const load = leadImages[`../content/docs/guidesnotincluded_archive/${data.image}`];
+  if (load) {
+    const img = (await load()).default;
+    og = { url: abs(img.src), width: img.width, height: img.height };
+  }
+}
 
 // The archive only knows each page's Wayback capture date.
 const modified =
   data.archived instanceof Date ? data.archived.toISOString().slice(0, 10) : undefined;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': isHome ? 'WebSite' : 'Article',
+// Sidebar group the page sits in ("Cooling & heat", ...), for articleSection.
+const section = route.sidebar.find(
+  (g) => g.type === 'group' && g.entries.some((e) => e.type === 'link' && e.isCurrent)
+)?.label;
+
+// Structured data only on pages search engines should index as themselves:
+// not the 404 page, the noindex pages, or duplicates canonicalised elsewhere.
+const structured = isIndexable(route.id);
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${homeUrl}#website`,
+  name: siteName,
+  alternateName: 'guidesnotincluded.com archive',
+  description: siteDesc,
+  url: homeUrl,
+  inLanguage: 'en',
+  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  author: { '@type': 'Person', name: 'Some Random Finn' },
+  about: { '@type': 'VideoGame', name: 'Oxygen Not Included' },
+};
+// Only crawled pages (they carry `source_url`) are the author's work. Project
+// pages such as Attribution & licensing are described as a plain WebPage, not
+// credited to the author.
+const archivedGuide = Boolean(data.source_url);
+const article = {
+  '@type': archivedGuide ? 'Article' : 'WebPage',
+  '@id': `${canonical}#article`,
+  ...(archivedGuide ? { headline: data.title } : {}),
   name: pageTitle,
   description,
   url: canonical,
-  image: ogImage,
+  mainEntityOfPage: canonical,
+  image: og.url,
   inLanguage: 'en',
   isAccessibleForFree: true,
-  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-  author: { '@type': 'Person', name: 'Some Random Finn' },
+  isPartOf: { '@id': `${homeUrl}#website` },
   publisher: {
     '@type': 'Organization',
     name: siteName,
-    logo: { '@type': 'ImageObject', url: ogImage },
+    logo: { '@type': 'ImageObject', url: cardImage },
   },
-  ...(isHome ? {} : { headline: pageTitle, mainEntityOfPage: canonical }),
-  ...(modified ? { datePublished: modified, dateModified: modified } : {}),
+  about: { '@type': 'VideoGame', name: 'Oxygen Not Included' },
+  ...(archivedGuide
+    ? {
+        license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+        author: { '@type': 'Person', name: 'Some Random Finn' },
+        // Provenance: the original page and the Wayback capture it was restored from.
+        isBasedOn: data.source_url,
+        ...(data.archive_snapshot ? { archivedAt: data.archive_snapshot } : {}),
+        ...(section ? { articleSection: section } : {}),
+        ...(modified ? { datePublished: modified, dateModified: modified } : {}),
+      }
+    : {}),
+};
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: siteName, item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: data.title, item: canonical },
+  ],
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': isHome ? [website] : [website, article, breadcrumbs],
 };
 ---
 
 <Default><slot /></Default>
 
-<meta property="og:image" content={ogImage} />
+<meta property="og:image" content={og.url} />
 <meta property="og:image:alt" content={pageTitle} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:image" content={ogImage} />
+<meta property="og:image:width" content={String(og.width)} />
+<meta property="og:image:height" content={String(og.height)} />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={og.url} />
+{archivedGuide && <meta name="author" content="Some Random Finn" />}
 {modified && <meta property="article:modified_time" content={modified} />}
-{is404 && <meta name="robots" content="noindex" />}
-{!is404 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+{structured && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 {/* Click-to-zoom lightbox for the build screenshots (replaces mkdocs-glightbox). */}
 <script>
+  function gniOpenZoom(img: HTMLImageElement) {
+    const overlay = document.createElement('div');
+    overlay.className = 'gni-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', img.alt || 'Enlarged image');
+    overlay.tabIndex = -1;
+    const big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    overlay.appendChild(big);
+    const close = () => {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+      img.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    overlay.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+    overlay.focus();
+  }
   function gniInitZoom() {
     document.querySelectorAll('.sl-markdown-content img').forEach((el) => {
       const img = el as HTMLImageElement;
-      if (img.dataset.gniZoom) return;
+      // An image that is itself a link should follow the link, not zoom.
+      if (img.dataset.gniZoom || img.closest('a')) return;
       img.dataset.gniZoom = '1';
       img.style.cursor = 'zoom-in';
-      img.addEventListener('click', () => {
-        const overlay = document.createElement('div');
-        overlay.className = 'gni-lightbox';
-        const big = document.createElement('img');
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        overlay.appendChild(big);
-        const close = () => {
-          overlay.remove();
-          document.removeEventListener('keydown', onKey);
-        };
-        const onKey = (e: KeyboardEvent) => {
-          if (e.key === 'Escape') close();
-        };
-        overlay.addEventListener('click', close);
-        document.addEventListener('keydown', onKey);
-        document.body.appendChild(overlay);
+      // Keyboard access: focusable, opens with Enter/Space.
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `${img.alt || 'Image'} (enlarge)`);
+      img.addEventListener('click', () => gniOpenZoom(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          gniOpenZoom(img);
+        }
       });
     });
   }
